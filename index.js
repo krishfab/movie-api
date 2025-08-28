@@ -9,10 +9,18 @@ const movieRoutes = require("./routes/movie");
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.CLIENT_URL || "http://localhost:3000", 
-  credentials: true,  
-}));
+const corsOptions = {
+    origin: [
+        'https://fitness-febcaw1g8-iglesiakrisha1607-8031s-projects.vercel.app',
+        'https://https://movie-app-86pv5mzuh-iglesiakrisha1607-8031s-projects.vercel.app',
+        'http://localhost:3000',
+        'http://localhost:8000'
+    ],
+    credentials: true,
+    optionsSuccessStatus: 200
+};
+
+app.use(cors());
 
 app.use(express.json());
 
